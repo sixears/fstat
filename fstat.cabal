@@ -7,7 +7,7 @@ name:                fstat
 -- PVP summary:      +-+------- breaking API changes
 --                   | | +----- non-breaking API additions
 --                   | | | +--- code changes with no API change
-version:             1.0.2.26
+version:             1.0.3.0
 
 -- A short (one-line) description of the package.
 synopsis:            Haskell version of C's struct stat
@@ -52,6 +52,8 @@ library
   other-modules:
 
   default-extensions: NoImplicitPrelude
+                    , ImportQualifiedPost
+
   -- LANGUAGE extensions used by modules in this package.
   other-extensions:
 
@@ -59,7 +61,7 @@ library
   build-depends: base, base-unicode-symbols, data-textual, text, text-printer
                , time, unix
 
-               , tfmt >= 0.2.6.0
+               , tfmt >= 0.3.1.0
   -- Directories containing source files.
   hs-source-dirs:      src
 

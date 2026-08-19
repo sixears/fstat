@@ -1,3 +1,8 @@
+1.0.3.0 2026-08-18
+==================
+- +permsUser, permsGroup, permsOther, ftypeLSTxt, permsLSTxt
+- added much documentation
+
 1.0.2.26 2022-11-20
 ===================
 - has-callstack->1.0.1.19
