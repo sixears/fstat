@@ -10,10 +10,14 @@
 -- mock purposes
 module FStat
   ( FileType(..), FStat( FStat )
-  , access, dev_id, dev_major, dev_minor, ftype, group, inode, mkfstat, nlinks
-  , owner, perms, sampleLStat0, size, specialDeviceID, status_change
+  , access, modification, statusChange
+  , devID, devMajor, devMinor, specialDevID
+  , ftype, inode, mkfstat, nlinks
+  , owner, group, perms
+  , size
   , permsUser, permsGroup, permsOther
   , ftypeLSTxt, permLSTxt
+  , sampleLStat0
   )
 where
 
@@ -112,8 +116,8 @@ data FStat = FStat { _ftype          ∷ FileType
 ----------------------------------------
 
 {-| fstat device ID -}
-dev_id ∷ FStat → DeviceID
-dev_id = _dev_id
+devID ∷ FStat → DeviceID
+devID = _dev_id
 
 ----------------------------------------
 
@@ -136,20 +140,20 @@ nlinks = _nlinks
 ----------------------------------------
 
 {-| fstat special device ID -}
-special_dev_id ∷ FStat → DeviceID
-special_dev_id = _special_dev_id
+specialDevID ∷ FStat → DeviceID
+specialDevID = _special_dev_id
 
 ----------------------------------------
 
 {-| fstat device major number -}
-dev_major ∷ FStat → Word8
-dev_major s = fromIntegral $ special_dev_id s `div` 256
+devMajor ∷ FStat → Word8
+devMajor s = fromIntegral $ specialDevID s `div` 256
 
 ----------------------------------------
 
 {-| fstat device minor number -}
-dev_minor ∷ FStat → Word8
-dev_minor s = fromIntegral $ special_dev_id s `rem` 256
+devMinor ∷ FStat → Word8
+devMinor s = fromIntegral $ specialDevID s `rem` 256
 
 ----------------------------------------
 
@@ -190,8 +194,8 @@ modification = posixSecondsToUTCTime ∘ _modification
 ----------------------------------------
 
 {-| fstat file last status change time -}
-status_change ∷ FStat → UTCTime
-status_change = posixSecondsToUTCTime ∘ _status_change
+statusChange ∷ FStat → UTCTime
+statusChange = posixSecondsToUTCTime ∘ _status_change
 
 ----------------------------------------
 
@@ -201,12 +205,12 @@ instance Printable FStat where
   print s = P.text $
     T.unlines [ [fmt|%-15w\tSize: %d|] (ftype s) (size s)
               , [fmt|Maj/Min: %d,%d\tDevice: %w\tInode: %d\tLinks: %d|]
-                   (dev_major s) (dev_minor s) (dev_id s) (inode s) (nlinks s)
+                   (devMajor s) (devMinor s) (devID s) (inode s) (nlinks s)
               , [fmt|Access: %04o\tUid: %d\tGid: %d|]
                            (perms s) (owner s) (group s)
               , [fmt|Access: %Z|] (access s)
               , [fmt|Modify: %Z|] (modification s)
-              , [fmt|Change: %Z|] (status_change s)
+              , [fmt|Change: %Z|] (statusChange s)
               ]
 
 ----------------------------------------

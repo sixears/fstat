@@ -1,3 +1,12 @@
+1.0.4.0 2026-08-27
+==================
+- +`FStat.modification`
+- +`FStat.modification`
+- `FStat.dev_id` -> `FStat.devID`
+- `FStat.dev_major` -> `FStat.devMajor`
+- `FStat.dev_minor` -> `FStat.devMinor`
+- `FStat.specialDeviceID` -> `FStat.specialDevID`
+
 1.0.3.0 2026-08-18
 ==================
 - +permsUser, permsGroup, permsOther, ftypeLSTxt, permsLSTxt
