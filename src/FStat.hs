@@ -16,7 +16,7 @@ module FStat
   , owner, group, perms
   , size
   , permsUser, permsGroup, permsOther
-  , ftypeLSTxt, permLSTxt
+  , ftypeLSTxt
   , sampleLStat0
   )
 where
@@ -26,10 +26,9 @@ import Prelude  ( div, error, fromIntegral, rem )
 -- base --------------------------------
 
 import Data.Bits           ( (.&.), (.>>.) )
-import Data.Bool           ( Bool( False,True ) )
+import Data.Bool           ( Bool( True ) )
 import Data.Eq             ( Eq )
 import Data.Function       ( ($) )
-import Data.Monoid         ( mconcat )
 import Data.Word           ( Word8, Word16, Word64 )
 import System.Posix.Types  ( CUid, CGid, DeviceID, FileID
                            , FileMode, GroupID, LinkCount, UserID )
@@ -38,7 +37,6 @@ import Text.Show           ( Show )
 -- base-unicode-symbols ----------------
 
 import Data.Function.Unicode  ( (∘) )
-import Prelude.Unicode        ( (≡) )
 
 -- data-textual ------------------------
 
@@ -269,29 +267,5 @@ ftypeLSTxt st = let {- ftype single character) -}
                     ftype_sc Socket          = "s"
                     ftype_sc SymbolicLink    = "l"
                 in  [fmt|%t|] (ftype_sc $ ftype st)
-
-
-----------------------------------------
-
-{-| render the brwxr-xr-- bit of an 'ls'-style output line -}
-permLSTxt ∷ FStat → T.Text
-permLSTxt st =
-  let p = perms st
-      -- '-' for no perm; c for regular perm (r/w/x); upper case s for irregular
-      -- perm without c (setUserID/setGroupID: S || sticky bit: T); lower case
-      -- s for irregular perm with c
-      t'' c i s i' n = [fmt|%t|] (case (i .&. n ≡ 0, i' .&. p ≡ 0) of
-                                    (True, True ) → "-"
-                                    (True, False) → T.toUpper s
-                                    (False,True ) → c
-                                    (False,False) → s)
-      -- Simple mask to character, c is character, i is bitmask to match
-      -- like t'' but using ⵥ for the irregular char; which should never be
-      -- used, since the mask for the irregular char is 0
-      t' c i n = t'' c i "ⵥ" 0 n
-      t s x n = -- Word16 (0b000-0b111) → rwx with s+t for uid/sticky bits
-        mconcat [ t' "r" 4 n, t' "w" 2 n, t'' "x" 1 s x n ]
-  in  [fmt|%t%t%t|] (t "s" 0o4000 $ permsUser st) (t "s" 0o2000 $ permsGroup st)
-                    (t "t" 0o1000 $ permsOther st)
 
 -- that's all, folks! ----------------------------------------------------------

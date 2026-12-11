@@ -1,3 +1,7 @@
+1.0.4.1 2026-12-11
+==================
+- -'FStat.permLSTxt' -- moved to BasePlus.FilePerms.permLSTxt
+
 1.0.4.0 2026-08-27
 ==================
 - +`FStat.modification`
